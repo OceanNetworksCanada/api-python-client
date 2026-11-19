@@ -168,7 +168,7 @@ def readJSONFile(filename):
     Read JSON from a file and return it as an object.
     """
     j = None
-    with open(filename) as f:
+    with open(filename, encoding="utf-8") as f:
         j = json.loads(f.read())
 
     return j
@@ -179,7 +179,7 @@ def writeJSONFile(filename, obj, sort=False):
     Write an object as JSON to a file.
     """
     s = json.dumps(obj, sort_keys=sort, indent=4, separators=(",", ": "))
-    with open(filename, "w") as f:
+    with open(filename, "w", encoding="utf-8") as f:
         f.write(s)
 
 

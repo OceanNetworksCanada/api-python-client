@@ -188,7 +188,7 @@ class ONC:
             filePath = self._out_path / filename
             filePath = filePath.with_suffix(".json")
 
-            with open(filePath, "w+") as file:
+            with open(filePath, "w+", encoding="utf-8") as file:
                 file.write(text)
 
     @property
