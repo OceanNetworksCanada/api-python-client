@@ -37,15 +37,15 @@ def test_valid_params_one_page(
         params_location_multiple_pages, allPages=True
     )
 
-    assert (
-        len(data["files"]) > params_location_multiple_pages["rowLimit"]
-    ), "Test should return at least `rowLimit` rows."
+    assert len(data["files"]) > params_location_multiple_pages["rowLimit"], (
+        "Test should return at least `rowLimit` rows."
+    )
 
     assert data["next"] is None, "Test should return only one page."
 
-    assert (
-        data_all_pages["files"] == data["files"]
-    ), "Test should concatenate rows for all pages."
+    assert data_all_pages["files"] == data["files"], (
+        "Test should concatenate rows for all pages."
+    )
 
     assert data_all_pages["next"] is None, "Test should return only one page."
 
@@ -53,8 +53,8 @@ def test_valid_params_one_page(
 def test_valid_params_multiple_pages(requester, params_location_multiple_pages):
     data = requester.getArchivefile(params_location_multiple_pages)
 
-    assert (
-        len(data["files"]) == params_location_multiple_pages["rowLimit"]
-    ), "Test should only return `rowLimit` rows."
+    assert len(data["files"]) == params_location_multiple_pages["rowLimit"], (
+        "Test should only return `rowLimit` rows."
+    )
 
     assert data["next"] is not None, "Test should return multiple pages."

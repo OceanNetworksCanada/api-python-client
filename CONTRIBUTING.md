@@ -108,30 +108,34 @@ To run specific tests, refer to [how to invoke pytest](https://docs.pytest.org/e
 You can also use the built-in testing support of IDEs like [VS Code](https://code.visualstudio.com/docs/python/testing#_run-tests)
 or [PyCharm](https://www.jetbrains.com/help/pycharm/pytest.html#run-pytest-test).
 
-### Formatter
+### Formatter and import sorting
 
-The code is formatted using [black](https://black.readthedocs.io/en/stable/)
-and [isort](https://pycqa.github.io/isort/).
+Ruff handles code formatting and import sorting. Import sorting is enabled in the Ruff
+lint configuration. The project configuration discovers the relevant files, so folder
+arguments are optional; add paths when you want to limit a command to specific folders.
 
 ```shell
-$ uv run black src tests doc
-$ uv run isort src tests
+$ uv run ruff format
 ```
 
-Add `--check --diff` to each command to check formatting without changing files.
+To check formatting without changing files, run:
+
+```shell
+$ uv run ruff format --check --diff
+```
 
 ### Linter
 
 [Ruff](https://docs.astral.sh/ruff/) is used for linting.
 
 ```shell
-$ uv run ruff check src tests
+$ uv run ruff check
 ```
 
 Sometimes ruff can fix the error.
 
 ```shell
-$ uv run ruff check --fix src tests
+$ uv run ruff check --fix
 ```
 
 ## Set up a development environment for documentation
@@ -175,10 +179,10 @@ $ uv run --group doc sphinx-autobuild -W doc/source doc/build/html --watch READM
 
 ### Jupyter notebooks
 
-Jupyter notebooks are formatted using [black](https://black.readthedocs.io/en/stable/).
+Jupyter notebooks are formatted using Ruff.
 
 ```shell
-$ uv run black doc
+$ uv run ruff format doc
 ```
 
 [MyST_NB](https://myst-nb.readthedocs.io) supports executing jupyter notebooks when building the documentation.
@@ -221,16 +225,15 @@ $ git rebase origin/main
 ```shell
 $ uv sync
 $ uv run pytest
-$ uv run black --check --diff src tests doc
-$ uv run isort --check --diff src tests
-$ uv run ruff check src tests
+$ uv run ruff format --check --diff
+$ uv run ruff check
 ```
 
 3. If you are working on a fork, add an Actions secret called `ONC_TOKEN`,
    and manually trigger the "Formatting, Linting and Testing" workflow for your feature branch
    after pushing your commits.
 
-4. If you make changes to any jupyter notebooks, make sure to clear all the outputs and run `uv run black doc`.
+4. If you make changes to any jupyter notebooks, make sure to clear all the outputs and run `uv run ruff format doc`.
 
 ### After making the pull request
 

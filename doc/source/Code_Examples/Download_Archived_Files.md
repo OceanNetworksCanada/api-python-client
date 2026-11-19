@@ -54,7 +54,6 @@ onc.getArchivefile(params)
 ### Download a file by its filename
 
 ```python
-
 onc.downloadArchivefile("ICLISTENHF1560_20181005T000403.000Z-spect.mat", overwrite=True)
 
 # Alias method name
@@ -125,7 +124,6 @@ onc.downloadDirectArchivefile(params)
 
 # Alias method name
 # onc.getDirectFiles(params)
-
 ```
 
 ## Download archived files using a download manager

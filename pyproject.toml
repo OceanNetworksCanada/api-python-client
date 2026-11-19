@@ -35,8 +35,6 @@ Source = "https://github.com/OceanNetworksCanada/api-python-client"
 dev = [
     "ipykernel",
     "python-dotenv",
-    "black[jupyter]",
-    "isort",
     "pytest",
     "ruff",
 ]
@@ -49,7 +47,6 @@ doc = [
     "sphinx_copybutton",
     "pandas",
     "python-dotenv",
-    "black[jupyter]",
     "ipykernel",
     "jupytext",
 ]
@@ -65,11 +62,19 @@ regression = [
     "pandas",
 ]
 
-[tool.isort]
-profile = "black"
-src_paths = ["onc", "tests"]
+[tool.ruff]
+target-version = "py310"
+src = ["src"]
+include = [
+    "src/**/*.py",
+    "tests/**/*.py",
+    "doc/**/*.py",
+    "doc/**/*.ipynb",
+    "doc/**/*.md",
+]
 
 [tool.ruff.lint]
+exclude = ["doc/**"]
 # Reference for the rules https://docs.astral.sh/ruff/rules/
 select = [
     "E", "W", # pycodestyle
@@ -77,10 +82,14 @@ select = [
     "UP", # pyupgrade
     "B", # flake8-bugbear
     "SIM", # flake8-simplify
+    "I", # isort
 ]
 ignore = [
     "E501",
 ]
+
+[tool.ruff.lint.isort]
+known-first-party = ["onc"]
 
 [tool.pytest.ini_options]
 testpaths = [

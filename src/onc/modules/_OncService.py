@@ -1,6 +1,7 @@
 import weakref
 
 import requests
+
 from onc.modules._Messages import (
     REQ_MSG,
     RESPONSE_MSG,

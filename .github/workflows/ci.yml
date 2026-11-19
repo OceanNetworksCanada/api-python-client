@@ -52,10 +52,8 @@ jobs:
 
       - name: Check formatting
         if: matrix.py == '3.10'
-        run: |
-          uv run black --check --diff src tests doc
-          uv run isort --check --diff src tests
+        run: uv run ruff format --check --diff
 
       - name: Lint
         if: matrix.py == '3.10'
-        run: uv run ruff check src tests
+        run: uv run ruff check

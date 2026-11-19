@@ -15,9 +15,9 @@ def test_valid_manual(requester, params, expected_keys_download_results, util):
     run_id = requester.runDataProduct(request_id)["runIds"][0]
     data = requester.downloadDataProduct(run_id)
 
-    assert (
-        len(data) == 3
-    ), "The first two are png files, and the third one is the metadata."
+    assert len(data) == 3, (
+        "The first two are png files, and the third one is the metadata."
+    )
 
     assert data[0]["status"] == "complete"
     assert data[0]["index"] == "1"
@@ -58,9 +58,9 @@ def test_valid_cancel_restart(requester, params, expected_keys_download_results,
     assert run_id_2 == run_id
     data = requester.downloadDataProduct(run_id)
 
-    assert (
-        len(data) == 3
-    ), "The first two are png files, and the third one is the metadata."
+    assert len(data) == 3, (
+        "The first two are png files, and the third one is the metadata."
+    )
 
     assert util.get_download_files_num(requester) == 3
 
