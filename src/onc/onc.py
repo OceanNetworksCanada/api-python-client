@@ -590,7 +590,7 @@ class ONC:
                 "deviceCategoryCode": "BPR",
                 "deviceCode": "BPR-Folger-59",
                 "deviceId": 21503,
-                "deviceLink": "https://data.oceannetworks.ca/DeviceListing?DeviceId=21503",
+                "deviceLink": "https://data.oceannetworks.ca/app/devices/21503",
                 "deviceName": "NRCan Bottom Pressure Recorder 59",
                 "hasDeviceData": True,
             }
