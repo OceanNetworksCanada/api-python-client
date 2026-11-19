@@ -8,20 +8,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: "1"
+      UV_PYTHON: "3.10"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.10"
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.9"
+
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .[doc]
-          pip install ghp-import
+        run: uv sync --no-default-groups --group doc --group docs-publish
 
       - name: Build HTML
         env:
@@ -30,7 +35,7 @@ jobs:
           # Convert the dummy token to the real token for executing the jupyter notebook
           sed -i "s/YOUR_TOKEN/$ONC_TOKEN/" doc/source/Tutorial/onc_Library_Tutorial.ipynb
           sed -i '/nb_execution_mode = "off"/d' doc/source/conf.py # enable executing jupyter notebook
-          sphinx-build -W doc/source doc/build/html
+          uv run --no-default-groups --group doc --group docs-publish sphinx-build -W doc/source doc/build/html
 
       - name: Remove ampersand encoding and token in the generated html
         env:
@@ -43,4 +48,4 @@ jobs:
 
       - name: Run ghp-import to generate GitHub Pages
         run: |
-          ghp-import -npfo doc/build/html
+          uv run --no-default-groups --group doc --group docs-publish ghp-import -npfo doc/build/html

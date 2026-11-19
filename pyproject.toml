@@ -31,15 +31,13 @@ Homepage = "https://data.oceannetworks.ca/OpenAPI"
 Documentation = "https://oceannetworkscanada.github.io/api-python-client/"
 Source = "https://github.com/OceanNetworksCanada/api-python-client"
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "ipykernel",
     "python-dotenv",
-    "tox",
-    "black",
+    "black[jupyter]",
     "isort",
     "pytest",
-    "pytest-cov",
     "ruff",
 ]
 
@@ -53,8 +51,11 @@ doc = [
     "python-dotenv",
     "black[jupyter]",
     "ipykernel",
-    "tox",
     "jupytext",
+]
+
+docs-publish = [
+    "ghp-import",
 ]
 
 regression = [
