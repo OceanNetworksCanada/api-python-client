@@ -70,7 +70,7 @@ $ uv sync
 
 The `dev` dependency group is installed by default. Use `uv run` to run development
 commands without activating the environment. To select a Python version, add
-`--python 3.10` (or another tested version) to `uv sync` and `uv run`. uv can install
+`--python 3.11` (or another tested version) to `uv sync` and `uv run`. uv can install
 an unavailable Python version if needed. IDEs can use the interpreter in `.venv`.
 The `dev` and `doc` dependencies are local groups, not published package extras.
 

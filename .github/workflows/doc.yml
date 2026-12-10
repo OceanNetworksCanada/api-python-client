@@ -10,15 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       UV_LOCKED: "1"
-      UV_PYTHON: "3.10"
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up Python 3.10
+      - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version-file: .python-version
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.4.2
