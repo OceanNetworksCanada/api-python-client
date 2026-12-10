@@ -41,3 +41,6 @@ params = {
 }
 result = onc.orderDataProduct(params)
 ```
+
+Metadata is included by default when data files are available. If no data files
+are available, no metadata file is downloaded or included in download results.

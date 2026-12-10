@@ -221,8 +221,8 @@ class _OncDelivery(_OncService):
                 # no more files to download
                 doLoop = False
 
-        # get metadata if required
-        if getMetadata:
+        # get metadata if required and at least one data file exists
+        if getMetadata and fileList:
             dpf = _DataProductFile(
                 runId, "meta", baseUrl, token, self._config("verbosity")
             )
@@ -265,7 +265,7 @@ class _OncDelivery(_OncService):
         # Build a file list of data product file information
         fileList = []
         indexes = list(range(1, fileCount + 1))
-        if getMetadata:
+        if getMetadata and fileCount > 0:
             indexes.append("meta")
 
         for index in indexes:
