@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from dateutil import parser
+
 from onc.modules._Messages import setup_logger
 from onc.modules._OncArchive import _OncArchive
 from onc.modules._OncDelivery import _OncDelivery
@@ -187,7 +188,7 @@ class ONC:
             filePath = self._out_path / filename
             filePath = filePath.with_suffix(".json")
 
-            with open(filePath, "w+") as file:
+            with open(filePath, "w+", encoding="utf-8") as file:
                 file.write(text)
 
     @property
@@ -590,7 +591,7 @@ class ONC:
                 "deviceCategoryCode": "BPR",
                 "deviceCode": "BPR-Folger-59",
                 "deviceId": 21503,
-                "deviceLink": "https://data.oceannetworks.ca/DeviceListing?DeviceId=21503",
+                "deviceLink": "https://data.oceannetworks.ca/app/devices/21503",
                 "deviceName": "NRCan Bottom Pressure Recorder 59",
                 "hasDeviceData": True,
             }

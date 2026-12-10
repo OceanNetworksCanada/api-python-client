@@ -37,6 +37,6 @@ def test_valid_params_overwrite_zero_file_size(
 
     requester.downloadDirectArchivefile(params_location_single_file, overwrite=False)
 
-    assert (
-        os.path.getsize(file_path) != 0
-    ), "0-size file should be overwritten even if overwrite is False"
+    assert os.path.getsize(file_path) != 0, (
+        "0-size file should be overwritten even if overwrite is False"
+    )

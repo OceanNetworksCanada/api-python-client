@@ -248,7 +248,7 @@ There are two methods to get rawdata:
 The second method requires deviceCode. Given that we know deviceCategory (BPR) and location (NC89),
 there are two ways to find the related deviceCode:
 
-1. By going to [Device Details](https://data.oceannetworks.ca/DeviceListing?DeviceId=22503) in Oceans 3.0 portal.
+1. By going to [Device Details](https://data.oceannetworks.ca/app/devices/22503) in Oceans 3.0 portal.
 
 This page can be accessed by clicking _details_ under **devices** in the pop-up window in
 [Data Search](https://data.oceannetworks.ca/DataSearch?deviceCategoryCode=BPR&locationCode=NC89).
@@ -281,7 +281,7 @@ This page can be accessed by clicking _details_ under **devices** in the pop-up 
     "deviceCategoryCode": "BPR",
     "deviceCode": "BPR_889",
     "deviceId": 22503,
-    "deviceLink": "https://data.oceannetworks.ca/DeviceListing?DeviceId=22503",
+    "deviceLink": "https://data.oceannetworks.ca/app/devices/22503",
     "deviceName": "NRCan Bottom Pressure Recorder 88",
     "hasDeviceData": true
   }

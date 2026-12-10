@@ -12,9 +12,9 @@ def test_invalid_param_value(requester, params, err_400):
 def test_valid_default(requester, params, expected_keys_download_results, util):
     data = requester.orderDataProduct(params)
 
-    assert (
-        len(data["downloadResults"]) == 3
-    ), "The first two are png files, and the third one is the metadata."
+    assert len(data["downloadResults"]) == 3, (
+        "The first two are png files, and the third one is the metadata."
+    )
 
     assert data["downloadResults"][0]["status"] == "complete"
     assert data["downloadResults"][0]["index"] == "1"
@@ -55,9 +55,9 @@ def test_valid_no_metadata(requester, params, expected_keys_download_results, ut
 def test_valid_results_only(requester, params, expected_keys_download_results, util):
     data = requester.orderDataProduct(params, downloadResultsOnly=True)
 
-    assert (
-        len(data["downloadResults"]) == 3
-    ), "The first two are png files, and the third one is the metadata."
+    assert len(data["downloadResults"]) == 3, (
+        "The first two are png files, and the third one is the metadata."
+    )
 
     assert data["downloadResults"][0]["status"] == "complete"
     assert data["downloadResults"][0]["index"] == "1"
@@ -67,9 +67,9 @@ def test_valid_results_only(requester, params, expected_keys_download_results, u
     assert data["downloadResults"][2]["index"] == "meta"
     assert data["downloadResults"][2]["downloaded"] is False
 
-    assert (
-        util.get_download_files_num(requester) == 0
-    ), "No files should be downloaded when download_results_only is True."
+    assert util.get_download_files_num(requester) == 0, (
+        "No files should be downloaded when download_results_only is True."
+    )
 
     util.assert_dict_key_types(
         data["downloadResults"][0], expected_keys_download_results

@@ -15,7 +15,6 @@ Return which data products are available with _deviceCategoryCode_ "**BPR**" at 
 _locationCode_:"**NCBC**").
 
 ```python
-
 params = {
     "deviceCategoryCode": "BPR",
     "locationCode": "NCBC",
@@ -28,7 +27,6 @@ onc.getDataAvailability(params)
 Return which data products are available with _deviceCode_ "**BPR_BC**" and extension "**raw**"
 
 ```python
-
 params = {
     "deviceCode": "BPR_BC",
     "extension": "raw",

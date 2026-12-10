@@ -54,8 +54,8 @@ def test_valid_params(requester, util):
 
     assert len(data) > 0, "Valid locations tree test should return at least 1 row."
 
-    assert (
-        len(data[0]["children"]) > 0
-    ), "valid locations tree test should return at least 1 row in the children."
+    assert len(data[0]["children"]) > 0, (
+        "valid locations tree test should return at least 1 row in the children."
+    )
 
     util.assert_dict_key_types(data[0], expected_keys)

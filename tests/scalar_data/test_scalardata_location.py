@@ -33,15 +33,15 @@ def test_valid_params_one_page(requester, params_location, params_multiple_pages
     data = requester.getScalardata(params_location)
     data_all_pages = requester.getScalardata(params_multiple_pages, allPages=True)
 
-    assert (
-        _get_row_num(data) > params_multiple_pages["rowLimit"]
-    ), "Test should return at least `rowLimit` rows for each sensor."
+    assert _get_row_num(data) > params_multiple_pages["rowLimit"], (
+        "Test should return at least `rowLimit` rows for each sensor."
+    )
 
     assert data["next"] is None, "Test should return only one page."
 
-    assert (
-        data_all_pages["sensorData"][0]["data"] == data["sensorData"][0]["data"]
-    ), "Test should concatenate rows for all pages."
+    assert data_all_pages["sensorData"][0]["data"] == data["sensorData"][0]["data"], (
+        "Test should concatenate rows for all pages."
+    )
 
     assert data_all_pages["next"] is None, "Test should return only one page."
 
@@ -49,9 +49,9 @@ def test_valid_params_one_page(requester, params_location, params_multiple_pages
 def test_valid_params_multiple_pages(requester, params_multiple_pages):
     data = requester.getScalardata(params_multiple_pages)
 
-    assert (
-        _get_row_num(data) == params_multiple_pages["rowLimit"]
-    ), "Test should only return `rowLimit` rows for each sensor."
+    assert _get_row_num(data) == params_multiple_pages["rowLimit"], (
+        "Test should only return `rowLimit` rows for each sensor."
+    )
 
     assert data["next"] is not None, "Test should return multiple pages."
 
@@ -66,9 +66,9 @@ def test_valid_params_multiple_pages_object_format(
     )
 
     assert isinstance(data_all_pages["sensorData"][0]["data"], list)
-    assert (
-        data_all_pages["sensorData"][0]["data"] == data["sensorData"][0]["data"]
-    ), "Test should concatenate rows for all pages."
+    assert data_all_pages["sensorData"][0]["data"] == data["sensorData"][0]["data"], (
+        "Test should concatenate rows for all pages."
+    )
     assert data_all_pages["next"] is None, "Test should return only one page."
 
 
