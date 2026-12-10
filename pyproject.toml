@@ -49,14 +49,14 @@ doc = [
     "python-dotenv",
     "ipykernel",
     "jupytext",
-]
-
-docs-publish = [
     "ghp-import",
 ]
 
 regression = [
+    "ipykernel",
     "jupytext",
+    "nbclient",
+    "nbformat",
     "pytest",
     "python-dotenv",
     "pandas",

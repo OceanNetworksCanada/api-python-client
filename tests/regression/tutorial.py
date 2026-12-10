@@ -1,18 +1,15 @@
-import runpy
-import subprocess
 from pathlib import Path
 
+import nbformat
+from nbclient import NotebookClient
 
-def test_onc_library_tutorial(tmp_path, util):
+
+def test_onc_library_tutorial():
     notebook = (
         Path(__file__).parent.parent.parent
         / "doc/source/Tutorial/onc_Library_Tutorial.ipynb"
     )
-    tmp_py = tmp_path / notebook.with_suffix(".py").name
+    nb = nbformat.read(notebook, as_version=4)
 
-    # Convert jupyter file to py file in a tmp directory
-    subprocess.run(["jupytext", "--output", tmp_py, notebook])
-
-    util.update_file_with_token_and_qa(tmp_py)
-
-    runpy.run_path(tmp_py.resolve().as_posix())
+    # The kernel inherits ONC_TOKEN and ONC_ENV from the environment (loaded from .env in conftest.py)
+    NotebookClient(nb, resources={"metadata": {"path": notebook.parent}}).execute()

@@ -8,17 +8,16 @@ from dotenv import load_dotenv
 from onc import ONC
 
 load_dotenv(override=True)
-is_prod = os.getenv("ONC_ENV", "PROD") == "PROD"
 
 
 def pytest_configure():
     print("========== ONC config ==========")
-    print(f"Testing environment: {'PROD' if is_prod else 'QA'}")
+    print(f"Testing environment: {(os.getenv('ONC_ENV') or 'PROD').upper()}")
 
 
 @pytest.fixture
 def requester(tmp_path) -> ONC:
-    return ONC(production=is_prod, outPath=tmp_path)
+    return ONC(outPath=tmp_path)
 
 
 @pytest.fixture

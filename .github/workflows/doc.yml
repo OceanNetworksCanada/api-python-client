@@ -25,26 +25,11 @@ jobs:
           version: "0.13.9"
 
       - name: Install dependencies
-        run: uv sync --no-default-groups --group doc --group docs-publish
+        run: uv sync --no-default-groups --group doc
 
       - name: Build HTML
-        env:
-          ONC_TOKEN: ${{ secrets.ONC_TOKEN }}
-        run: |
-          # Convert the dummy token to the real token for executing the jupyter notebook
-          sed -i "s/YOUR_TOKEN/$ONC_TOKEN/" doc/source/Tutorial/onc_Library_Tutorial.ipynb
-          sed -i '/nb_execution_mode = "off"/d' doc/source/conf.py # enable executing jupyter notebook
-          uv run --no-default-groups --group doc --group docs-publish sphinx-build -W doc/source doc/build/html
-
-      - name: Remove ampersand encoding and token in the generated html
-        env:
-          ONC_TOKEN: ${{ secrets.ONC_TOKEN }}
-        run: |
-          # See issues about ampersand encoding at https://github.com/executablebooks/MyST-Parser/issues/760
-          sed -i 's/amp;//g' doc/build/html/Tutorial/Oceans_3.0_API_Tutorial.html
-          # Some cell outputs in the Jupyter notebook contain the token
-          sed -i "s/$ONC_TOKEN/YOUR_TOKEN/g" doc/build/html/Tutorial/onc_Library_Tutorial.html
+        run: uv run --no-default-groups --group doc sphinx-build -W doc/source doc/build/html
 
       - name: Run ghp-import to generate GitHub Pages
         run: |
-          uv run --no-default-groups --group doc --group docs-publish ghp-import -npfo doc/build/html
+          uv run --no-default-groups --group doc ghp-import -npfo doc/build/html
