@@ -9,6 +9,24 @@ def test_invalid_param_value(requester, params, err_400):
 
 
 @pytest.mark.slow
+def test_no_data_does_not_download_metadata(requester):
+    params = {
+        "dateFrom": "2023-12-15T00:00:00.000Z",
+        "dateTo": "2023-12-15T01:00:00.000Z",
+        "locationCode": "KEMFH.H1",
+        "deviceCategoryCode": "HYDROPHONE",
+        "dataProductCode": "HSD",
+        "extension": "mat",
+        "dpo_spectralDataDownsample": 0,
+        "dpo_spectrogramConcatenation": 1,
+    }
+
+    result = requester.orderDataProduct(params)
+
+    assert result["downloadResults"] == []
+
+
+@pytest.mark.slow
 def test_valid_default(requester, params, expected_keys_download_results, util):
     data = requester.orderDataProduct(params)
 
