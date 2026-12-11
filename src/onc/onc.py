@@ -25,11 +25,13 @@ class ONC:
     token : str | None, default None
         The ONC API token, which could be retrieved at https://data.oceannetworks.ca/Profile once logged in.
         If None, the token is read from the environment variable ``ONC_TOKEN``.
-    production : boolean, default True
+    production : boolean | None, default None
         Whether the ONC Production server URL is used for service requests.
 
         - True: Use the production server.
         - False: Use the internal ONC test server (reserved for ONC staff IP addresses).
+        - None: Read the environment variable ``ONC_ENV`` ("PROD" or "QA", case-insensitive).
+          Use the production server if ``ONC_ENV`` is not set.
     showInfo : boolean, optional
         Deprecated. Maps to verbosity="DEBUG" when true.
     showWarning : boolean, optional
@@ -57,7 +59,7 @@ class ONC:
     def __init__(
         self,
         token: str | None = None,
-        production: bool = True,
+        production: bool | None = None,
         showInfo: bool | None = None,
         showWarning: bool | None = None,
         outPath: str | Path = "output",
@@ -82,6 +84,14 @@ class ONC:
                 "ONC API token is required. Please provide it as the first argument, "
                 "or set it as the environment variable 'ONC_TOKEN'."
             )
+
+        if production is None:
+            env = (os.environ.get("ONC_ENV") or "PROD").strip().upper()
+            if env not in ("PROD", "QA"):
+                raise ValueError(
+                    f"Invalid ONC_ENV '{env}'. Supported values: 'PROD', 'QA'."
+                )
+            production = env == "PROD"
 
         if verbosity is None:
             if showInfo is True:
