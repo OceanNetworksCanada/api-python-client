@@ -1,0 +1,125 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Discover Data Availability for Data Products\n",
+    "\n",
+    "This is a Jupyter notebook. You can download the file [here](https://github.com/OceanNetworksCanada/api-python-client/blob/main/doc/source/Code_Examples/Discover_Data_Availability.ipynb). You can also open this notebook in Google Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OceanNetworksCanada/api-python-client/blob/main/doc/source/Code_Examples/Discover_Data_Availability.ipynb)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Remove \"uv\" from the command below if uv is not installed (i.e. use \"!pip install ...\").\n",
+    "!uv pip install -q --upgrade onc"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from onc import ONC\n",
+    "\n",
+    "# Recommended: set the environment variable ONC_TOKEN. Then ONC() reads it automatically,\n",
+    "# so you never have to paste your token into the notebook.\n",
+    "# In Google Colab, store your token as a Colab secret named ONC_TOKEN (see the steps below);\n",
+    "# it is copied to the environment variable here.\n",
+    "try:\n",
+    "    import os\n",
+    "    from google.colab import userdata\n",
+    "\n",
+    "    os.environ[\"ONC_TOKEN\"] = userdata.get(\"ONC_TOKEN\")\n",
+    "    onc = ONC()\n",
+    "except ImportError:\n",
+    "    onc = ONC()  # Replace with your token if you don't set the environment variable"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "To store your token in Google Colab:\n",
+    "\n",
+    "1. Click the key icon (**Secrets**) in the left sidebar.\n",
+    "2. Click **Add new secret**, set the name to `ONC_TOKEN` and the value to your token (from your [Oceans 3.0 profile](https://data.oceannetworks.ca/Profile)).\n",
+    "3. Turn on **Notebook access** for the secret.\n",
+    "\n",
+    "For other ways to provide the token, see the [onc library tutorial](../Tutorial/onc_Library_Tutorial.ipynb)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## [/dataAvailability/dataproducts](https://data.oceannetworks.ca/OpenAPI#get-/dataAvailability/dataproducts)\n",
+    "\n",
+    "### Get data availability from a specific location and a device category\n",
+    "\n",
+    "Return which data products are available with _deviceCategoryCode_ \"**BPR**\" at location Barkley Upper Slope (\n",
+    "_locationCode_:\"**NCBC**\")."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "params = {\n",
+    "    \"deviceCategoryCode\": \"BPR\",\n",
+    "    \"locationCode\": \"NCBC\",\n",
+    "}\n",
+    "onc.getDataAvailability(params)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Get data availability from a specific device with a specific extension\n",
+    "\n",
+    "Return which data products are available with _deviceCode_ \"**BPR_BC**\" and extension \"**raw**\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "params = {\n",
+    "    \"deviceCode\": \"BPR_BC\",\n",
+    "    \"extension\": \"raw\",\n",
+    "}\n",
+    "onc.getDataAvailability(params)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}

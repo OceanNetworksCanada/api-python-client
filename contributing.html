@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contributing &mdash; onc 2.6.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+    <link rel="shortcut icon" href="https://data.oceannetworks.ca/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=ae39cb24"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API Guide" href="API_Guide.html" />
+    <link rel="prev" title="Download Archived Files" href="Code_Examples/Download_Archived_Files.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            onc
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Tutorial/index.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Code_Examples/index.html">Code Examples</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#types-of-contributions">Types of Contributions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#report-bugs">Report Bugs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fix-bugs-implement-features">Fix Bugs / Implement Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#write-documentation">Write Documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#commit">Commit</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#set-up-a-development-environment">Set up a development environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-a-virtual-environment">Creating a virtual environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#about-the-tests">About the tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#formatter-and-import-sorting">Formatter and import sorting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linter">Linter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#set-up-a-development-environment-for-documentation">Set up a development environment for documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-a-virtual-environment-for-documentation">Creating a virtual environment for documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#building-doc">Building doc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jupyter-notebooks">Jupyter notebooks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#make-a-pull-request">Make a pull request</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#before-making-a-pull-request">Before making a pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#after-making-the-pull-request">After making the pull request</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="API_Guide.html">API Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">onc</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Contributing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/contributing.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="contributing">
+<h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h1>
+<p>All contributions are welcome and appreciated! Credits will be given in the changelog file.</p>
+<section id="types-of-contributions">
+<h2>Types of Contributions<a class="headerlink" href="#types-of-contributions" title="Link to this heading"></a></h2>
+<section id="report-bugs">
+<h3>Report Bugs<a class="headerlink" href="#report-bugs" title="Link to this heading"></a></h3>
+<p>Bugs can come from Oceans 3.0 API (backend) or the onc library.
+When reporting an issue, please include some descriptions
+(code snippet, expected behavior, actual behavior, etc.) to help us reproduce the bug.</p>
+<p>Bugs from the backend can also be reported at <a class="reference external" href="https://data.oceannetworks.ca/DataPreview">Oceans 3.0 Data Portal</a>
+from the request support form located in the top-right corner.</p>
+</section>
+<section id="fix-bugs-implement-features">
+<h3>Fix Bugs / Implement Features<a class="headerlink" href="#fix-bugs-implement-features" title="Link to this heading"></a></h3>
+<p>These are issues labeled with “bug” / “enhancement”.
+Any issue that has no assignee is open to whoever wants to implement it.</p>
+</section>
+<section id="write-documentation">
+<h3>Write Documentation<a class="headerlink" href="#write-documentation" title="Link to this heading"></a></h3>
+<p>Documentation is important for users to understand the library.
+You are welcome to raise an issue if you find something that is outdated or can be improved.</p>
+<p>For docstring, the <a class="reference external" href="https://numpydoc.readthedocs.io/en/latest/format.html">numpy style</a> is used.</p>
+</section>
+<section id="commit">
+<h3>Commit<a class="headerlink" href="#commit" title="Link to this heading"></a></h3>
+<p>We use <a class="reference external" href="https://www.conventionalcommits.org/">conventional commits</a> for commit messages.
+Most of the time it is as simple as adding a type before the message.</p>
+<p>The general format is as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;type&gt;[optional scope]: short description
+
+[optional body: long description]
+
+[optional footer]
+</pre></div>
+</div>
+<p>Types can be <em>fix, feat (short for feature), refactor, style, docs, test, etc</em>. Some examples are:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>feat: allow users to cancel a running data product
+
+test: add tests for cancelling a running data product
+
+docs: add docstrings for discovery methods
+</pre></div>
+</div>
+<p>Check <a class="reference external" href="https://py-pkgs.org/07-releasing-versioning#automatic-version-bumping">py-pkgs open source book</a> for an introduction.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="set-up-a-development-environment">
+<h2>Set up a development environment<a class="headerlink" href="#set-up-a-development-environment" title="Link to this heading"></a></h2>
+<p>Here is a setup for the local development.</p>
+<section id="creating-a-virtual-environment">
+<h3>Creating a virtual environment<a class="headerlink" href="#creating-a-virtual-environment" title="Link to this heading"></a></h3>
+<p>Install <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> and use a Python version
+that meets the minimum requirement in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>. uv creates <code class="docutils literal notranslate"><span class="pre">.venv</span></code> and installs the
+library in editable mode along with the development dependencies:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>sync
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">dev</span></code> dependency group is installed by default. Use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> to run development
+commands without activating the environment. To select a Python version, add
+<code class="docutils literal notranslate"><span class="pre">--python</span> <span class="pre">3.11</span></code> (or another tested version) to <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> and <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>. uv can install
+an unavailable Python version if needed. IDEs can use the interpreter in <code class="docutils literal notranslate"><span class="pre">.venv</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">dev</span></code> and <code class="docutils literal notranslate"><span class="pre">doc</span></code> dependencies are local groups, not published package extras.</p>
+<p>The committed <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> records dependencies for reproducible development and CI.
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> and <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> update the lockfile when needed; commit any lockfile changes.
+After changing dependencies in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, you can also run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">lock</span></code> explicitly.
+Use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">lock</span> <span class="pre">--upgrade</span></code> when intentionally updating locked dependencies.
+CI uses <code class="docutils literal notranslate"><span class="pre">UV_LOCKED=1</span></code> to reject a stale lockfile.</p>
+</section>
+<section id="about-the-tests">
+<h3>About the tests<a class="headerlink" href="#about-the-tests" title="Link to this heading"></a></h3>
+<p>Tests are organized based on the structure of the <a class="reference external" href="https://data.oceannetworks.ca/OpenAPI">OpenAPI</a> page.
+Test files are named based on the API end point.
+For example, <code class="docutils literal notranslate"><span class="pre">/location/tree</span></code> is tested in the test_location_tree.py file under discover_locations directory.</p>
+<p>Before running the tests, create a UTF-8 <code class="docutils literal notranslate"><span class="pre">.env</span></code> file in the repository root with
+<code class="docutils literal notranslate"><span class="pre">ONC_TOKEN=&lt;your</span> <span class="pre">token&gt;</span></code>, or set <code class="docutils literal notranslate"><span class="pre">ONC_TOKEN</span></code> in your environment. Do not commit the token.</p>
+<p>The default testing environment is PROD. If you are an internal developer,
+add the following line to <code class="docutils literal notranslate"><span class="pre">.env</span></code> so that the tests are running against QA environment.</p>
+<p>Add <code class="docutils literal notranslate"><span class="pre">ONC_ENV=QA</span></code> to the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file.</p>
+<p>If testing in PROD is desired, change ONC_ENV value from QA to PROD, or simply removing the line.</p>
+<p>To run all tests, run</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">slow&quot;</span></code> to deselect tests marked as slow.</p>
+<p>To run specific tests, refer to <a class="reference external" href="https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run">how to invoke pytest</a>.
+You can also use the built-in testing support of IDEs like <a class="reference external" href="https://code.visualstudio.com/docs/python/testing#_run-tests">VS Code</a>
+or <a class="reference external" href="https://www.jetbrains.com/help/pycharm/pytest.html#run-pytest-test">PyCharm</a>.</p>
+</section>
+<section id="formatter-and-import-sorting">
+<h3>Formatter and import sorting<a class="headerlink" href="#formatter-and-import-sorting" title="Link to this heading"></a></h3>
+<p>Ruff handles code formatting and import sorting. Import sorting is enabled in the Ruff
+lint configuration. The project configuration discovers the relevant files, so folder
+arguments are optional; add paths when you want to limit a command to specific folders.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format
+</pre></div>
+</div>
+<p>To check formatting without changing files, run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>--diff
+</pre></div>
+</div>
+</section>
+<section id="linter">
+<h3>Linter<a class="headerlink" href="#linter" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://docs.astral.sh/ruff/">Ruff</a> is used for linting.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check
+</pre></div>
+</div>
+<p>Sometimes ruff can fix the error.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>--fix
+</pre></div>
+</div>
+</section>
+</section>
+<section id="set-up-a-development-environment-for-documentation">
+<h2>Set up a development environment for documentation<a class="headerlink" href="#set-up-a-development-environment-for-documentation" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://www.sphinx-doc.org">Sphinx</a> is used for documentation, with several extensions.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://myst-parser.readthedocs.io">MyST</a>: Parse markdown files.</p></li>
+<li><p><a class="reference external" href="https://myst-nb.readthedocs.io">MyST_NB</a>: Compile jupyter notebooks.</p></li>
+<li><p><a class="reference external" href="https://sphinx-autoapi.readthedocs.io/">AutoAPI</a>: Auto generate API documentation.</p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html">napoleon</a>: Support NumPy style docstrings.</p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/extensions/viewcode.html">viewcode</a>: Add links to source code.</p></li>
+<li><p><a class="reference external" href="https://sphinx-copybutton.readthedocs.io/">copybutton</a>: Add a copy button for code blocks.</p></li>
+</ul>
+<section id="creating-a-virtual-environment-for-documentation">
+<h3>Creating a virtual environment for documentation<a class="headerlink" href="#creating-a-virtual-environment-for-documentation" title="Link to this heading"></a></h3>
+<p>Install the documentation dependencies in the uv-managed environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>doc
+</pre></div>
+</div>
+<p>The default <code class="docutils literal notranslate"><span class="pre">dev</span></code> group is also installed. Include <code class="docutils literal notranslate"><span class="pre">--group</span> <span class="pre">doc</span></code> when running
+documentation commands so uv keeps those dependencies in the environment.</p>
+</section>
+<section id="building-doc">
+<h3>Building doc<a class="headerlink" href="#building-doc" title="Link to this heading"></a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>--group<span class="w"> </span>doc<span class="w"> </span>sphinx-build<span class="w"> </span>-W<span class="w"> </span>doc/source<span class="w"> </span>doc/build/html
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-W</span></code> makes the build stop at the first warning.
+Another useful flag is <code class="docutils literal notranslate"><span class="pre">-E</span></code>, which forces rebuilding the structure caching all references completely.</p>
+<p>There is a Sphinx extension called <a class="reference external" href="https://github.com/executablebooks/sphinx-autobuild">sphinx-autobuild</a>
+to watch a Sphinx directory and rebuild the documentation when a change is detected.
+It also includes a live-reload web server.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>--group<span class="w"> </span>doc<span class="w"> </span>sphinx-autobuild<span class="w"> </span>-W<span class="w"> </span>doc/source<span class="w"> </span>doc/build/html<span class="w"> </span>--watch<span class="w"> </span>README.md<span class="w"> </span>--watch<span class="w"> </span>CONTRIBUTING.md<span class="w"> </span>--watch<span class="w"> </span>CHANGELOG.md<span class="w"> </span>--watch<span class="w"> </span>src<span class="w"> </span>--ignore<span class="w"> </span>doc/source/autoapi<span class="w"> </span>--re-ignore<span class="w"> </span><span class="s1">'/doc/source$|/__pycache__(/|$)'</span>
+</pre></div>
+</div>
+<p>AutoAPI creates and removes generated files in <code class="docutils literal notranslate"><span class="pre">doc/source/autoapi</span></code> during each
+build. Ignore those files, events on their parent directory, and Python’s
+generated bytecode to prevent them from triggering another build. Changes to
+documentation files and <code class="docutils literal notranslate"><span class="pre">src</span></code> are still watched.</p>
+</section>
+<section id="jupyter-notebooks">
+<h3>Jupyter notebooks<a class="headerlink" href="#jupyter-notebooks" title="Link to this heading"></a></h3>
+<p>Jupyter notebooks are formatted using Ruff.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>doc
+</pre></div>
+</div>
+<p><a class="reference external" href="https://myst-nb.readthedocs.io">MyST_NB</a> supports executing jupyter notebooks when building the documentation.
+This is turned off in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> for faster local development and enabled in GitHub Actions.
+Currently, only <code class="docutils literal notranslate"><span class="pre">onc_Library_Tutorial.ipynb</span></code> will be run during the build.</p>
+<p>For a better git diff, all the outputs are cleared in the jupyter notebooks.</p>
+</section>
+</section>
+<section id="make-a-pull-request">
+<h2>Make a pull request<a class="headerlink" href="#make-a-pull-request" title="Link to this heading"></a></h2>
+<p>The GitHub Actions services will automatically run formatter, linter,
+and test suite (<em>ci.yml</em>) after you make a pull request.</p>
+<p>Our tests use an Actions secret called <code class="docutils literal notranslate"><span class="pre">ONC_TOKEN</span></code>. For security reasons,
+GitHub will not pass Actions secrets to workflows that are triggered by a pull request from a fork.
+If you are an outside contributor working on a fork,
+this means all your checks will fail on the upstream.
+It would be helpful if you could add an Action secret called <code class="docutils literal notranslate"><span class="pre">ONC_TOKEN</span></code> on your fork,
+and manually trigger the “Formatting, Linting and Testing” workflow for your feature branch,
+so we can check the test results on your fork instead of the upstream.</p>
+<p>The CI workflow runs the test suite on Ubuntu with the minimum supported and
+latest Python versions. It also checks formatting and lint on the minimum
+supported version.</p>
+<section id="before-making-a-pull-request">
+<h3>Before making a pull request<a class="headerlink" href="#before-making-a-pull-request" title="Link to this heading"></a></h3>
+<p>It is recommended to</p>
+<ol class="arabic simple">
+<li><p>Incorporate other people’s changes from <em>main</em>.</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sync the main first if you are on a fork.</span>
+$<span class="w"> </span>git<span class="w"> </span>fetch
+$<span class="w"> </span>git<span class="w"> </span>rebase<span class="w"> </span>origin/main
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Run the tests and checks:</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>sync
+$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest
+$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>--diff
+$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>If you are working on a fork, add an Actions secret called <code class="docutils literal notranslate"><span class="pre">ONC_TOKEN</span></code>,
+and manually trigger the “Formatting, Linting and Testing” workflow for your feature branch
+after pushing your commits.</p></li>
+<li><p>If you make changes to any jupyter notebooks, make sure to clear all the outputs and run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">ruff</span> <span class="pre">format</span> <span class="pre">doc</span></code>.</p></li>
+</ol>
+</section>
+<section id="after-making-the-pull-request">
+<h3>After making the pull request<a class="headerlink" href="#after-making-the-pull-request" title="Link to this heading"></a></h3>
+<p>If you find that some GitHub checks failed, you can check the log in the Actions tab to see what went wrong.</p>
+<p>Since a successful test run relies on both the backend and the client library,
+if your local checks passed but GitHub Action checks failed,
+it’s probably because some temporary issues have happened to our backend server
+(especially with a 500 server error).
+You can have confidence in your commit and rerun the failed jobs.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Code_Examples/Download_Archived_Files.html" class="btn btn-neutral float-left" title="Download Archived Files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="API_Guide.html" class="btn btn-neutral float-right" title="API Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, ONC Data Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
