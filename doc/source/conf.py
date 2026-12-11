@@ -43,8 +43,6 @@ myst_heading_anchors = 2
 # https://myst-nb.readthedocs.io/en/latest/configuration.html
 nb_execution_mode = "off"  # notebooks are tested in tests/regression instead of being executed during the build
 nb_merge_streams = True
-nb_execution_timeout = 90
-nb_execution_raise_on_error = True
 
 # -- Sphinx AutoAPI --
 # https://sphinx-autoapi.readthedocs.io/en/latest/reference/config.html

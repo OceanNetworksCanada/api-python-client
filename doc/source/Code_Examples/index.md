@@ -2,6 +2,8 @@
 
 This page contains common usage examples of the _onc_ library.
 
+All the examples are Jupyter notebooks. Each notebook has an "Open In Colab" button at the top, so you can run it in Google Colab without installing anything locally.
+
 ```{toctree}
 :maxdepth: 1
 

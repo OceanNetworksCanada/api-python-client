@@ -45,16 +45,11 @@ doc = [
     "sphinx-rtd-theme",
     "sphinx-autobuild",
     "sphinx_copybutton",
-    "pandas",
-    "python-dotenv",
-    "ipykernel",
-    "jupytext",
     "ghp-import",
 ]
 
 regression = [
     "ipykernel",
-    "jupytext",
     "nbclient",
     "nbformat",
     "pytest",
