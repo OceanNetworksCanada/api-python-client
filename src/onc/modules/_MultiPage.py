@@ -162,6 +162,7 @@ class _MultiPage:
                 else:
                     # Object format: [{"sampleTime": "...", "value": 0.0, "qaqcFlag": 1}, ...]
                     data.extend(nextData)
+                sensorData["actualSamples"] += nextSensor["actualSamples"]
 
         elif service.startswith("rawdata"):
             data = response["data"]

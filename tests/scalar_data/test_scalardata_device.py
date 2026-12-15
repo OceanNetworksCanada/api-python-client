@@ -35,7 +35,9 @@ def test_different_date_format_all_pages(requester, params_multiple_pages):
     requester.getScalardata(params_different_date_format, allPages=True)
 
 
-def test_valid_params_one_page(requester, params_device, params_multiple_pages):
+def test_valid_params_one_page_matches_all_pages(
+    requester, params_device, params_multiple_pages
+):
     data = requester.getScalardata(params_device)
     data_all_pages = requester.getScalardata(params_multiple_pages, allPages=True)
 
@@ -47,6 +49,11 @@ def test_valid_params_one_page(requester, params_device, params_multiple_pages):
 
     assert data_all_pages["sensorData"][0]["data"] == data["sensorData"][0]["data"], (
         "Test should concatenate rows for all pages."
+    )
+
+    assert (
+        data_all_pages["sensorData"][0]["actualSamples"]
+        == data["sensorData"][0]["actualSamples"]
     )
 
     assert data_all_pages["next"] is None, "Test should return only one page."
