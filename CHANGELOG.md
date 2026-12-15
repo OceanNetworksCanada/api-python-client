@@ -1,5 +1,58 @@
 # Changelog
 
+## v2.7.0 (2026-12-15)
+
+### Enhancements
+
+- Bump the minimum Python version from 3.10 to 3.11.
+
+- Replaced direct console prints with structured logging.
+  ([#73](https://github.com/OceanNetworksCanada/api-python-client/issues/73))
+
+  Added the `verbosity` and `raise_http_errors` constructor options, token redaction
+  support, and more descriptive API request and response messages.
+  The existing `showInfo` and `showWarning` options remain available as deprecated
+  compatibility settings.
+
+  The default value for `verbosity` is "INFO". Supported values are "DEBUG",
+  "INFO", "WARNING", "ERROR", and "CRITICAL"; they follow standard Python logging
+  levels, with "DEBUG" showing the most detail and "CRITICAL" showing only the
+  most severe messages. For example, use `verbosity="ERROR"` to suppress warning
+  and lower-level messages.
+
+
+- Converted the code examples and tutorial documentation into Jupyter notebooks
+  with Google Colab support.
+  ([#81](https://github.com/OceanNetworksCanada/api-python-client/pull/81))
+
+  Added support for the `ONC_ENV` environment variable to select whether API
+  requests use QA or production environments, replacing the need to set the
+  internal `production` parameter explicitly. This is intended for internal
+  testing; external users are unaffected.
+
+- Migrated development and test tooling and formatters to `uv` and Ruff ([#78](https://github.com/OceanNetworksCanada/api-python-client/pull/78)).
+
+### Fixes
+
+- Fixed `actualSamples` for scalar data responses with `allPages=True` by summing
+  the sample counts across all requested pages.
+  ([#29](https://github.com/OceanNetworksCanada/api-python-client/issues/29))
+
+- Fixed scalar and raw data concatenation for multi-page object-format responses.
+  ([#72](https://github.com/OceanNetworksCanada/api-python-client/issues/72))
+
+- Fixed multi-page scalar data responses when sensors are missing from one page
+  or introduced on a later page.
+  ([#75](https://github.com/OceanNetworksCanada/api-python-client/issues/75))
+
+- Fixed metadata downloads when no request data is present.
+  ([#80](https://github.com/OceanNetworksCanada/api-python-client/pull/80))
+
+### Contributors
+
+- [Ian Black](https://github.com/blackia)
+- [Kan Fu](https://github.com/kan-fu)
+
 ## v2.6.0 (2025-12-04)
 
 ### Enhancements
